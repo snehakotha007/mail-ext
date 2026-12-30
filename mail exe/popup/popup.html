@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MailPulse</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="logo">⚡</span>
+      <div>
+        <h1>MailPulse</h1>
+        <p class="subtitle">Mail Categories &amp; Deadline Alerts</p>
+      </div>
+    </div>
+    <button id="open-gmail-btn" class="btn-secondary" title="Open Gmail">Open Gmail ↗</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="deadlines">⏰ Deadlines</button>
+    <button class="tab" data-tab="categories">📂 Categories</button>
+    <button class="tab" data-tab="settings">⚙️ Alerts</button>
+  </nav>
+
+  <!-- Deadlines Tab -->
+  <section id="tab-deadlines" class="tab-panel active">
+    <div class="toolbar">
+      <span id="deadline-summary" class="muted">Loading...</span>
+      <button id="toggle-add-btn" class="btn-primary-sm">+ Add Deadline</button>
+    </div>
+
+    <form id="add-deadline-form" class="card hidden">
+      <input type="text" id="dl-title" placeholder="e.g. NPTEL Week 4 Exam / Assignment" required />
+      <div class="form-row">
+        <select id="dl-category">
+          <option value="study">📚 Study</option>
+          <option value="shopping">🛍️ Shopping</option>
+          <option value="finance">💳 Finance &amp; Bills</option>
+          <option value="work">💼 Work &amp; Jobs</option>
+          <option value="other">📩 Other</option>
+        </select>
+        <input type="datetime-local" id="dl-due" required />
+      </div>
+      <div class="form-actions">
+        <button type="button" id="cancel-add-btn" class="btn-secondary">Cancel</button>
+        <button type="submit" class="btn-primary-sm">Save Deadline</button>
+      </div>
+    </form>
+
+    <div id="deadlines-list" class="list"></div>
+  </section>
+
+  <!-- Categories Tab -->
+  <section id="tab-categories" class="tab-panel">
+    <p class="muted small-note">Detected counts from your latest Gmail view:</p>
+    <div id="category-stats" class="stats-grid"></div>
+
+    <div class="card rule-box">
+      <h3>Add Custom Keyword Rule</h3>
+      <p class="muted small-note">Teach MailPulse to sort specific senders or subjects.</p>
+      <form id="add-rule-form" class="form-row">
+        <select id="rule-cat">
+          <option value="study">📚 Study</option>
+          <option value="shopping">🛍️ Shopping</option>
+          <option value="finance">💳 Finance</option>
+          <option value="work">💼 Work</option>
+          <option value="social">🔔 Social</option>
+        </select>
+        <input type="text" id="rule-keyword" placeholder="e.g. vit.ac.in, zepto" required />
+        <button type="submit" class="btn-primary-sm">Add</button>
+      </form>
+      <div id="custom-rules-list" class="rules-tags"></div>
+    </div>
+  </section>
+
+  <!-- Settings Tab -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <label class="toggle-row">
+        <span>Enable Deadline Notifications</span>
+        <input type="checkbox" id="set-enabled" />
+      </label>
+      <hr />
+      <p class="muted small-note">Notify me when a deadline is almost due:</p>
+      <label class="toggle-row">
+        <span>48 hours (2 days) before</span>
+        <input type="checkbox" id="set-48h" />
+      </label>
+      <label class="toggle-row">
+        <span>24 hours (1 day) before</span>
+        <input type="checkbox" id="set-24h" />
+      </label>
+      <label class="toggle-row">
+        <span>3 hours before (Urgent)</span>
+        <input type="checkbox" id="set-3h" />
+      </label>
+    </div>
+
+    <div class="settings-actions">
+      <button id="check-now-btn" class="btn-secondary">Check Deadlines Now</button>
+      <button id="test-notif-btn" class="btn-primary-sm">Send Test Alert</button>
+    </div>
+    <p id="settings-status" class="muted status-msg"></p>
+  </section>
+
+  <script src="../src/parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
